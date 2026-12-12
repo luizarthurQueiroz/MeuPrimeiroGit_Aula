@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        .container {
+            width: min(90%, 420px);
+            padding: 24px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            text-align: center;
+            color: #1f2937;
+        }
+
+        .formulario {
+            display: flex;
+            gap: 8px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        ul {
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            padding: 10px;
+            border-radius: 6px;
+            background: #f8fafc;
+        }
+
+        li span {
+            flex: 1;
+        }
+
+        li.concluida span {
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        .remover {
+            padding: 6px 10px;
+            background: #dc2626;
+        }
+
+        .remover:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Lista de Tarefas</h1>
+
+        <form class="formulario" id="formulario">
+            <input
+                type="text"
+                id="nova-tarefa"
+                placeholder="Digite uma tarefa"
+                autocomplete="off"
+            >
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <ul id="lista-tarefas"></ul>
+    </main>
+
+    <script>
+        const formulario = document.getElementById("formulario");
+        const entrada = document.getElementById("nova-tarefa");
+        const lista = document.getElementById("lista-tarefas");
+
+        function adicionarTarefa(texto) {
+            const item = document.createElement("li");
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.setAttribute("aria-label", "Marcar tarefa como concluída");
+
+            const descricao = document.createElement("span");
+            descricao.textContent = texto;
+
+            const botaoRemover = document.createElement("button");
+            botaoRemover.type = "button";
+            botaoRemover.textContent = "Remover";
+            botaoRemover.className = "remover";
+
+            checkbox.addEventListener("change", () => {
+                item.classList.toggle("concluida", checkbox.checked);
+            });
+
+            botaoRemover.addEventListener("click", () => {
+                item.remove();
+            });
+
+            item.append(checkbox, descricao, botaoRemover);
+            lista.appendChild(item);
+        }
+
+        formulario.addEventListener("submit", (evento) => {
+            evento.preventDefault();
+
+            const texto = entrada.value.trim();
+            if (texto === "") return;
+
+            adicionarTarefa(texto);
+            entrada.value = "";
+            entrada.focus();
+        });
+    </script>
+</body>
+</html>
